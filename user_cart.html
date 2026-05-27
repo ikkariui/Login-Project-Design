@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Cart</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="user-cart-page">
+
+<nav class="navbar">
+    <div class="navbar-brand">INTEG</div>
+    <div class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="users.html" class="nav-link active">Users</a>
+        <a href="posts.html" class="nav-link">Posts</a>
+        <a href="index.html" class="nav-link logout">Logout</a>
+    </div>
+</nav>
+
+<div class="cart-blob-1"></div>
+<div class="cart-blob-2"></div>
+<div class="cart-blob-3"></div>
+<div class="cart-blob-4"></div>
+<div class="cart-blob-5"></div>
+
+<div class="cart-container">
+    <div class="cart-header">
+        <h1 class="cart-title">Shopping Cart</h1>
+        <p class="cart-subtitle" id="cart-subtitle">Loading...</p>
+        <a href="users.html" class="back-button">← Back to Users</a>
+    </div>
+
+    <div id="cart-content"></div>
+</div>
+
+<div class="page-footer">
+    <div class="footer-content">
+        <div class="footer-names">Jhomel Cabrera & Luizita Melendez</div>
+    </div>
+</div>
+
+<script>
+async function loadUserCart() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const userId = urlParams.get('user_id');
+    
+    if (!userId) {
+        window.location.href = 'users.html';
+        return;
+    }
+    
+    try {
+        const usersResponse = await fetch('https://dummyjson.com/users');
+        const usersData = await usersResponse.json();
+        const users = usersData.users;
+        
+        const selectedUser = users.find(user => user.id == userId);
+        
+        if (!selectedUser) {
+            window.location.href = 'users.html';
+            return;
+        }
+        
+        document.getElementById('cart-subtitle').textContent = `Cart of ${selectedUser.firstName} ${selectedUser.lastName}`;
+        
+        const cartsResponse = await fetch('https://dummyjson.com/carts');
+        const cartsData = await cartsResponse.json();
+        const carts = cartsData.carts;
+        
+        const userCart = carts.find(cart => cart.userId == userId);
+        
+        if (!userCart) {
+            document.getElementById('cart-content').innerHTML = `
+                <div class="no-cart-message">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>No cart found for this user.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        let html = `
+            <div class="cart-card">
+                <div class="cart-info">
+                    <div class="cart-info-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Cart ID: ${userCart.id}</span>
+                    </div>
+                    <div class="cart-info-item">
+                        <i class="fas fa-box"></i>
+                        <span>Total Products: ${userCart.totalProducts}</span>
+                    </div>
+                    <div class="cart-info-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Total Price: $${userCart.total.toFixed(2)}</span>
+                    </div>
+                </div>
+
+                <h3 class="cart-products-title">Products</h3>
+                <div class="cart-products-grid">
+        `;
+        
+        userCart.products.forEach(product => {
+            html += `
+                <div class="cart-product-card">
+                    <div class="cart-product-details">
+                        <h4 class="cart-product-name">${product.title}</h4>
+                        <div class="cart-product-meta">
+                            <span class="cart-product-qty">
+                                <i class="fas fa-hashtag"></i> Qty: ${product.quantity}
+                            </span>
+                            <span class="cart-product-price">
+                                <i class="fas fa-tag"></i> $${product.price.toFixed(2)}
+                            </span>
+                        </div>
+                        <div class="cart-product-total">
+                            <span>Total: $${product.total.toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        html += `
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('cart-content').innerHTML = html;
+        
+    } catch (error) {
+        console.error('Error loading user cart:', error);
+        document.getElementById('cart-content').innerHTML = '<p>Error loading cart data.</p>';
+    }
+}
+
+loadUserCart();
+</script>
+
+</body>
+</html>

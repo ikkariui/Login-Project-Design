@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="blob1"></div>
+    <div class="blob2"></div>
+    <div class="blob3"></div>
+    <div class="blob4"></div>
+    <div class="blob5"></div>
+    <div class="login-form-container">
+        <h1 class="welcome-text">WELCOME!</h1>
+        
+        <div class="error-message" style="display: none;">Invalid credentials.</div>
+
+        <form class="login-form" onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
+            <div class="input-group">
+                <label class="input-label">Email</label>
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="text" name="login" placeholder="Email or Username" class="login-input">
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">Password</label>
+                <i class="fas fa-key input-icon"></i>
+                <input type="password" name="password" placeholder="Password" class="login-input">
+            </div>
+            
+            <button type="submit" class="login-button">Log In</button>
+        </form>
+        
+        <p class="signup-link">Don't have an account? <a href="register.html">Sign up</a></p>
+    </div>
+    
+    <div class="right-content">
+        <div class="vogue-header">INTEG</div>
+        <div class="main-container">
+            <h1 class="app-title">DummyJSON<BR>API Web App</h1>
+            
+            <p class="description">
+                A modern web application that integrates with DummyJSON API Built with PHP, MySQL, and responsive design.
+            </p>
+            
+            <p class="names">
+                Jhomel Cabrera<br>
+                Luizita Melendez
+            </p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

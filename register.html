@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="blob1"></div>
+    <div class="blob2"></div>
+    <div class="blob3"></div>
+    <div class="blob4"></div>
+    <div class="blob5"></div>
+    <div class="login-form-container">
+        <h1 class="welcome-text">CREATE ACCOUNT</h1>
+        
+        <div class="error-message" style="display: none;">Registration successful. You may now login.</div>
+
+        <form class="login-form" onsubmit="event.preventDefault(); window.location.href='login.html';">
+            <div class="input-group">
+                <label class="input-label">Full Name</label>
+                <i class="fas fa-user input-icon"></i>
+                <input type="text" name="fullname" placeholder="Full Name" class="login-input">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Email</label>
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="email" name="email" placeholder="Email" class="login-input">
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">Username</label>
+                <i class="fas fa-at input-icon"></i>
+                <input type="text" name="username" placeholder="Username" class="login-input">
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">Password</label>
+                <i class="fas fa-key input-icon"></i>
+                <input type="password" name="password" placeholder="Password" class="login-input">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Confirm Password</label>
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" class="login-input">
+            </div>
+            
+            <button type="submit" class="login-button">Register</button>
+        </form>
+        
+        <p class="signup-link">Already have an account? <a href="login.html">Login</a></p>
+    </div>
+    
+    <div class="right-content">
+        <div class="vogue-header">INTEG</div>
+        <div class="main-container">
+            <h1 class="app-title">DummyJSON<BR>API Web App</h1>
+            
+            <p class="description">
+                A modern web application that integrates with DummyJSON API Built with PHP, MySQL, and responsive design.
+            </p>
+            
+            <p class="names">
+                Jhomel Cabrera<br>
+                Luizita Melendez
+            </p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

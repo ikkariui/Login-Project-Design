@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Posts</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="posts-page">
+
+<nav class="navbar">
+    <div class="navbar-brand">INTEG</div>
+    <div class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="users.html" class="nav-link">Users</a>
+        <a href="posts.html" class="nav-link active">Posts</a>
+        <a href="index.html" class="nav-link logout">Logout</a>
+    </div>
+</nav>
+
+<div class="blob-container">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+    <div class="blob blob-6"></div>
+    <div class="blob blob-7"></div>
+    <div class="blob blob-8"></div>
+    <div class="blob blob-9"></div>
+</div>
+
+<div class="posts-container">
+    <div class="posts-card">
+        <div class="posts-header">
+            <h1 class="posts-title">Posts</h1>
+            <p class="posts-subtitle">Explore the latest updates and insights</p>
+            <a href="dashboard.html" class="back-button">← Back to Dashboard</a>
+        </div>
+
+        <div class="posts-grid" id="posts-grid"></div>
+    </div>
+</div>
+
+<div class="page-footer">
+    <div class="footer-content">
+        <div class="footer-names">Jhomel Cabrera & Luizita Melendez</div>
+    </div>
+</div>
+
+<script>
+async function loadPosts() {
+    try {
+        const response = await fetch('https://dummyjson.com/posts');
+        const data = await response.json();
+        const posts = data.posts;
+        
+        let html = '';
+        posts.forEach(post => {
+            const tagsHtml = post.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+            
+            html += `
+                <div class="post-card">
+                    <div class="post-card-inner">
+                        <h2 class="post-title">${post.title}</h2>
+                        <p class="post-body">${post.body}</p>
+                        
+                        <div class="post-tags">
+                            ${tagsHtml}
+                        </div>
+                        
+                        <div class="post-reactions">
+                            <div class="reaction-item">
+                                <span class="reaction-icon">👍</span>
+                                <span class="reaction-count">${post.reactions.likes}</span>
+                            </div>
+                            <div class="reaction-item">
+                                <span class="reaction-icon">👎</span>
+                                <span class="reaction-count">${post.reactions.dislikes}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        document.getElementById('posts-grid').innerHTML = html;
+    } catch (error) {
+        console.error('Error loading posts:', error);
+        document.getElementById('posts-grid').innerHTML = '<p>Error loading posts.</p>';
+    }
+}
+
+loadPosts();
+</script>
+
+</body>
+</html>
